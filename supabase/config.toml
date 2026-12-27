@@ -1,0 +1,6 @@
+[auth]
+enable_signup = false
+[functions.ai-provider-config]
+verify_jwt = true
+[functions.ai-provider-test]
+verify_jwt = true

@@ -1,0 +1,20 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+:root { --accent: #6366f1; }
+html { scroll-behavior: smooth; }
+body { @apply min-h-screen text-zinc-900 dark:text-zinc-100 antialiased; font-family: Inter, "Noto Sans Bengali", system-ui, sans-serif;
+  background: radial-gradient(60rem 30rem at 85% -10%, rgb(99 102 241 / .14), transparent 60%), radial-gradient(40rem 25rem at -10% 20%, rgb(14 165 233 / .10), transparent 60%), #f6f7fb; }
+.dark body { background: radial-gradient(60rem 30rem at 85% -10%, rgb(99 102 241 / .22), transparent 60%), radial-gradient(40rem 25rem at -10% 25%, rgb(56 189 248 / .10), transparent 60%), #09090d; }
+:lang(bn) body, body:lang(bn) { line-height: 1.75; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.card { @apply rounded-2xl border border-zinc-200 bg-white/80 p-5 shadow-sm backdrop-blur dark:border-white/10 dark:bg-white/[0.04] dark:shadow-none; }
+.card-hover { @apply transition duration-300 hover:-translate-y-1 hover:border-indigo-400/60 hover:shadow-lg hover:shadow-indigo-500/10; }
+.btn { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-indigo-600/30 transition hover:bg-indigo-500 disabled:opacity-50; }
+.btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-300 px-5 py-2.5 text-sm font-semibold transition hover:border-indigo-400 hover:text-indigo-600 dark:border-white/15 dark:hover:text-indigo-300; }
+.input { @apply w-full rounded-xl border border-zinc-300 bg-white/70 px-3.5 py-2.5 text-sm outline-none transition placeholder:text-zinc-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 dark:border-white/15 dark:bg-white/[0.04]; }
+.gradient-text { @apply bg-gradient-to-r from-indigo-600 via-violet-500 to-sky-500 bg-clip-text text-transparent dark:from-indigo-300 dark:via-violet-300 dark:to-sky-300; }
+.grid-bg { background-image: linear-gradient(rgb(128 128 160 / .12) 1px, transparent 1px), linear-gradient(90deg, rgb(128 128 160 / .12) 1px, transparent 1px); background-size: 44px 44px; mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%); }
+@keyframes rise { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: none } }
+@keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
+.rise { animation: rise .6s ease both; } .float { animation: float 7s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
